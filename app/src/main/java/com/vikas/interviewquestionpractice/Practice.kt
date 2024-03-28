@@ -13,6 +13,10 @@ fun <T> Gson.fromJson(json : String): T {
 }
 
 
+//inline fun <reified T> Gson.fromJson(json : String): T {    // this is the purpose of reified
+//    return fromJson(json, object : TypeToken<User>() {}.type)
+//}
+
 fun main(){
     greeting()
 }
