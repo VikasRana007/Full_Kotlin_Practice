@@ -1,21 +1,13 @@
 package com.vikas.interviewquestionpractice
 
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.lifecycleScope
 import com.vikas.interviewquestionpractice.ui.theme.InterviewQuestionPracticeTheme
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.asCoroutineDispatcher
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.withContext
-import java.util.concurrent.Executors
 
 class MainActivity : ComponentActivity() {
      val TAG : String = MainActivity::class.java.simpleName
@@ -31,13 +23,85 @@ class MainActivity : ComponentActivity() {
                 ) {
                    // testSuspending()
 
-                    testBlocking()
+                   // testBlocking()
+
+//                    Mentor("Vikas", "Rana", "Android Developer")
+
+                   // guide()
+
+                    val foo = CustomAnnotation::class.java
+
+                    foo.methods.forEach{ it ->
+                        val statusAnnotation = it.getAnnotation(Speed::class.java)
+                        if (statusAnnotation != null) {
+                            println(" Method Name : " + it.name)
+                            println(" Author : " + statusAnnotation.author)
+                            println(" Priority : " + statusAnnotation.priority)
+                            println(" Completion Status : " + statusAnnotation.completion)
+                        }
+                    }
                 }
             }
         }
     }
 
-    private  suspend fun timeTakingTask(){
+     private fun guide() {
+        print("guide start")
+        teach {
+            print("teach")
+        }
+        print("guide end")
+    }
+
+
+    private inline fun teach( vikas:() -> Unit) {
+        vikas()
+    }
+
+
+
+    /*fun teach(abc: () -> Unit) {
+        abc()
+    }*/
+
+
+
+   /* class Mentor(firstName : String, lastName : String){
+
+        init {
+            println("First init block : $firstName")
+        }
+
+        private val fullName = "$firstName $lastName".also { println("FullName property") }
+
+        constructor(firstName: String, lastName: String, interest: String) : this(firstName, lastName) {
+            println("Secondary Constructor: $interest")
+        }
+
+        init {
+            println("Second init block : ${fullName.length}")
+        }
+
+        init {
+            println("Third init block : ${fullName.length}")
+        }
+
+        init {
+            println("Fourth init block : ${fullName.length}")
+        }
+
+        init {
+            println("Fifth init block : ${fullName.length}")
+        }
+
+        init {
+            println("Sixth init block : ${fullName.length}")
+        }
+    }
+*/
+
+
+    /*private  suspend fun timeTakingTask(){
       //  lifecycleScope.launch(Dispatchers.IO) {
         withContext(Dispatchers.IO) {
             Thread.sleep(4000)
@@ -58,7 +122,7 @@ class MainActivity : ComponentActivity() {
             Log.d(TAG, "test Suspending after task 1")
         }
 
-         lifecycleScope.launch(dispatcher/*dispatcher2*/) {
+         lifecycleScope.launch(dispatcher*//*dispatcher2*//*) {
              Log.d(TAG, "test Suspending before task 2")
              timeTakingTask()
              Log.d(TAG, "test Suspending after task 2")
@@ -84,7 +148,7 @@ class MainActivity : ComponentActivity() {
                 Log.d(TAG, "test Blocking after task 2")
             }
         }
-    }
+    }*/
 
 
 
