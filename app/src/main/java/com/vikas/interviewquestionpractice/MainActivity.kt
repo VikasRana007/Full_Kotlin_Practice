@@ -29,14 +29,25 @@ class MainActivity : ComponentActivity() {
 
                    // guide()
 
-                    val foo = CustomAnnotation::class.java
+                    val foo = CustomAnnotation::class.java   // this is happen by reflection
 
-                    foo.methods.forEach{ it ->
+                    foo.methods.forEach{
                         val statusAnnotation = it.getAnnotation(Speed::class.java)
                         if (statusAnnotation != null) {
                             println(" Method Name : " + it.name)
                             println(" Author : " + statusAnnotation.author)
                             println(" Priority : " + statusAnnotation.priority)
+                            println(" Completion Status : " + statusAnnotation.completion)
+                        }
+                    }
+
+
+                    foo.methods.forEach{
+                        val statusAnnotation = it.getAnnotation(Status::class.java)
+                        if (statusAnnotation != null) {
+                            println(" Method Name : " + it.name)
+                            println(" Author : " + statusAnnotation.author)
+                            println(" Status : " + statusAnnotation.category)
                             println(" Completion Status : " + statusAnnotation.completion)
                         }
                     }

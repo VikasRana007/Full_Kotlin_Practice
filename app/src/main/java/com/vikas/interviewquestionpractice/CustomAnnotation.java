@@ -11,4 +11,17 @@ public class CustomAnnotation {
     public void methodTwo() {
         //no code
     }
+
+
+    @Status(category = Status.Category.MIDDLE, author = "Vikas Rana", completion = 10)
+    public void methodThree(){
+        // no code
+    }
+
+
+    @Status(category = Status.Category.RICH , author = "Vikas" , completion = 100)
+    public void methodFour(){
+        // no code
+    }
+
 }
